@@ -39,8 +39,8 @@ The JD CLI knows the paths of its files. Get each path from the CLI. Do not calc
 Before version 4.0, the CLI kept all its files in `~/.jd`. The program was `~/.jd/cli/bin/jd`. The configuration file was `~/.jd/config.json`. A CLI that is still in `~/.jd` continues to operate.
 
 - If the program is not at the first path, run `~/.jd/cli/bin/jd help`. If that command runs, use `~/.jd/cli/bin/jd` in each command that this skill gives.
-- If the CLI is in `~/.jd`, tell the user one time. Tell them that you can update the CLI and move it. `install_cli` on the server has the steps. Ask before you do the steps. Do not move the files yourself.
-- If `paths` gives an error, the CLI is older than 4.0. Then the configuration file is `$JD_CONFIG` if the user set it. If the user did not set it, the configuration file is `~/.jd/config.json`. Tell the user one time that the CLI is old, and that `install_cli` has the steps to update it.
+- If the CLI is in `~/.jd`, tell the user one time. Tell them that you can update the CLI and move it. `get_cli_install_instructions` on the server has the steps. Ask before you do the steps. Do not move the files yourself.
+- If `paths` gives an error, the CLI is older than 4.0. Then the configuration file is `$JD_CONFIG` if the user set it. If the user did not set it, the configuration file is `~/.jd/config.json`. Tell the user one time that the CLI is old, and that `get_cli_install_instructions` has the steps to update it.
 - If jd prints a line about a file in `~/.jd`, the CLI is 4.0 or later, but that file is still in `~/.jd`. Tell the user one time. `jd agent-setup` prints a prompt that tells you how to move the file. Ask before you follow the prompt.
 
 If there is no CLI at either path, use the first item in this list that applies:
@@ -54,7 +54,7 @@ If there is no CLI at either path, use the first item in this list that applies:
 
 There are two parallel structures. Both use the same JD hierarchy. Their paths come from the configuration file, the canonical Johnny.Decimal client config. Find the configuration file as the section above tells you. Read it one time, at the start.
 
-The file has `"version": 2`. If it has `"version": 1`, or no version, run `~/.local/share/johnnydecimal/cli/bin/jd` with no words, and read the file again: the CLI changes it to version 2. If it is still version 1, the CLI is older than 5.0. Tell the user one time that `install_cli` has the steps to update it, and read `jdex` as the folder's path until then.
+The file has `"version": 2`. If it has `"version": 1`, or no version, run `~/.local/share/johnnydecimal/cli/bin/jd` with no words, and read the file again: the CLI changes it to version 2. If it is still version 1, the CLI is older than 5.0. Tell the user one time that `get_cli_install_instructions` has the steps to update it, and read `jdex` as the folder's path until then.
 
 Each entry in its `systems` list has:
 
@@ -63,7 +63,7 @@ Each entry in its `systems` list has:
 
 With several systems in the config, use the entry marked `default: true` unless the user names another.
 
-If the config is missing, or the system you want has no `jdex`, the JD CLI writes it. Run `~/.local/share/johnnydecimal/cli/bin/jd agent-setup`: it prints a prompt in the user's voice that finds their systems, confirms each root, and writes the configuration file. Follow it. If the CLI is not installed, call `install_cli` on the server first. This skill keeps no copy of those steps and never writes the file from memory. Ask before writing.
+If the config is missing, or the system you want has no `jdex`, the JD CLI writes it. Run `~/.local/share/johnnydecimal/cli/bin/jd agent-setup`: it prints a prompt in the user's voice that finds their systems, confirms each root, and writes the configuration file. Follow it. If the CLI is not installed, call `get_cli_install_instructions` on the server first. This skill keeps no copy of those steps and never writes the file from memory. Ask before writing.
 
 Two files share the name `config.json` and answer different questions. Tell them apart by their keys:
 
@@ -195,11 +195,11 @@ The program is `~/.local/share/johnnydecimal/cli/bin/jd`. Nothing has to be sour
 - `--dry-run` says what it would make, and makes nothing. Use it when you are not sure.
 - `--json` prints one object to branch on: `{ "ok": true, ... }` or `{ "ok": false, "code": "...", ... }`. Its `toFill` list names the template tokens you gave no value. Each token has a flag: `{{?SCOPE}}` is `--scope`. Ask the user for the values, or pass them when you know them.
 - With more than one system, `--system` goes first: `~/.local/share/johnnydecimal/cli/bin/jd --system P76 new id 21 A title`.
-- If jd says beta is off, the CLI is older than 4.2.0. Tell the user. `install_cli` on the server has the update steps. Ask before you run them.
+- If jd says beta is off, the CLI is older than 4.2.0. Tell the user. `get_cli_install_instructions` on the server has the update steps. Ask before you run them.
 
 The ID it made is your active ID from then on. Read its note before you write to it. The template shapes it, and the user's conventions are in there.
 
-If the CLI is not installed, call `install_cli` on the server and follow its steps. If the server is not connected either, stop and say so. Do not make the ID by hand.
+If the CLI is not installed, call `get_cli_install_instructions` on the server and follow its steps. If the server is not connected either, stop and say so. Do not make the ID by hand.
 
 The one exception is the `AC.05` note, above. It has a fixed number, and its folder is not yours to make, so you write that note yourself.
 
@@ -222,7 +222,7 @@ The published rules for names and subfolders live on the server. Call `get_docum
 
 ## How it moves
 
-The move is one `jd move` call, the same as Moving in says. Never run `mv`, not even to rename. `jd move` renames the file as it moves, and puts it in a subfolder of the ID, which it makes when needed. Run `~/.local/share/johnnydecimal/cli/bin/jd move --help` for the syntax. Do not work from memory. If the help lists neither, the CLI is old. Tell the user. `install_cli` on the server has the update steps. Ask before you run them.
+The move is one `jd move` call, the same as Moving in says. Never run `mv`, not even to rename. `jd move` renames the file as it moves, and puts it in a subfolder of the ID, which it makes when needed. Run `~/.local/share/johnnydecimal/cli/bin/jd move --help` for the syntax. Do not work from memory. If the help lists neither, the CLI is old. Tell the user. `get_cli_install_instructions` on the server has the update steps. Ask before you run them.
 
 ## The proposed name
 

@@ -4,6 +4,16 @@
 
 This repo uses [semantic versioning](https://semver.org). The version number lives in `.claude-plugin/plugin.json`. Claude Code uses it to decide when installed users get an update, so bump it with every change that reaches a skill. Each release has a git tag, for example `v1.1.0`, and a GitHub release with the same body as its entry here.
 
+## 1.5.1 – 2026-11-28
+
+> AI generated.
+
+The MCP server renamed two tools, and the jdex skill uses the new names. Update the skills to match the server.
+
+### Changes
+
+- `install_cli` is now `get_cli_install_instructions`, and `install_system` is now `get_install_instructions`. Both tools return instructions and change nothing, and the new names say so.
+
 ## 1.5.0 – 2026-11-07
 
 > AI generated. Reviewed by Johnny.
