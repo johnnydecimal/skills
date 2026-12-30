@@ -155,6 +155,12 @@ git push origin main v1.4.0
 gh release create v1.4.0 --title 1.4.0 --notes-file <the entry>
 ```
 
+Then update the skills installed on your own machine. They are a copy downloaded from GitHub, and no step above updates that copy:
+
+```
+npx skills update jdex johnnydecimal -g -y
+```
+
 Check your work with:
 
 ```
