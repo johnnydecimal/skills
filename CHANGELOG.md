@@ -4,6 +4,17 @@
 
 This repo uses [semantic versioning](https://semver.org). The version number lives in `.claude-plugin/plugin.json`. Claude Code uses it to decide when installed users get an update, so bump it with every change that reaches a skill. Each release has a git tag, for example `v1.1.0`, and a GitHub release with the same body as its entry here.
 
+## 1.5.2 – 2026-12-30
+
+> AI generated.
+
+The install command adds the website's MCP server as `johnnydecimal`. Before, the name was `jd`. If you already have the server as `jd`, you do not have to change it.
+
+### Changes
+
+- The install command in the README and in the jdex skill is `claude mcp add --transport http johnnydecimal https://johnnydecimal.com/mcp`.
+- The skills identify the server by its address, `https://johnnydecimal.com/mcp`, and not by its name. The jdex skill can also identify it by its tool `get_account`.
+
 ## 1.5.1 – 2026-11-28
 
 > AI generated.
