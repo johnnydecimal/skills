@@ -7,7 +7,7 @@ license: MIT
 
 # Where the knowledge lives
 
-Johnny.Decimal documentation lives on the `jd` MCP server, not in this file. This file holds two things only: enough vocabulary to read a number, and the JDex note conventions the server does not publish.
+Johnny.Decimal documentation lives on the website's MCP server, https://johnnydecimal.com/mcp, not in this file. This file holds two things only: enough vocabulary to read a number, and the JDex note conventions the server does not publish.
 
 Do not answer a question about how Johnny.Decimal works from memory. Call `list_documentation` once to see every page, then `get_documentation` with the slug you need. The pages cover areas and categories, IDs, headers, AC.ID notation, the standard zeros, the JDex, naming files, subfolder patterns, the inbox and archive, multiple systems, and extend-the-end.
 

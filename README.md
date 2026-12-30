@@ -83,7 +83,7 @@ Before version 4.0 of the JD CLI, the file was `~/.jd/config.json`. If your file
 The skills get their Johnny.Decimal knowledge from the MCP server rather than carrying a copy, so they stay current.
 
 ```
-claude mcp add --transport http jd https://johnnydecimal.com/mcp
+claude mcp add --transport http johnnydecimal https://johnnydecimal.com/mcp
 ```
 
 Sign in when prompted. The documentation tools work with any account. The tools that serve a published system need an account that owns that system.

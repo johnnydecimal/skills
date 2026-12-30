@@ -2,7 +2,7 @@
 name: jdex
 description: Read and write to the user's JDex — their Johnny.Decimal index. Use this skill whenever the user mentions their JDex, asks to check, fetch, or update their own documentation, references a Johnny.Decimal ID (e.g. 12.34, W0189), invokes you from a folder with an ID in its name, asks to find a file or document, asks to file, name, or rename a file (e.g. "file this", "name this", "put this download away"), asks to move in to their system or to put their existing files into it (e.g. "move me in", "sort out my Downloads"), asks where a document belongs in their JD system, or asks a factual question about their own life or business (e.g. "where does X money go?", "what's the process for Y?", "trace where Z ended up"). The JDex is their knowledge base — treat any investigative or research question about their own information as a JDex lookup first.
 license: MIT
-compatibility: Needs the jd MCP server at https://johnnydecimal.com/mcp, the Johnny.Decimal configuration file, and a shell. Making new IDs and moving files needs the JD CLI. Content search needs the obsidian CLI, or bearcli for a JDex in Bear.
+compatibility: Needs the website's MCP server at https://johnnydecimal.com/mcp, the Johnny.Decimal configuration file, and a shell. Making new IDs and moving files needs the JD CLI. Content search needs the obsidian CLI, or bearcli for a JDex in Bear.
 ---
 
 # Prerequisites
@@ -10,9 +10,9 @@ compatibility: Needs the jd MCP server at https://johnnydecimal.com/mcp, the Joh
 - This skill requires the `johnnydecimal` skill for JD system context.
 - This skill finds things and writes notes. It moves no files itself. The JD CLI moves them, under Moving in and Filing below. Without the CLI, tell the user where each file belongs and let them move it.
 
-# The jd MCP server
+# The website's MCP server
 
-Johnny.Decimal knowledge comes from the `jd` MCP server, not from memory. The vault is the user's own overlay on it.
+Johnny.Decimal knowledge comes from the website's MCP server, https://johnnydecimal.com/mcp, not from memory. Its name in the client can be `johnnydecimal`, `jd` or another name that the user chose, so identify it by that address or by its tool `get_account`. The vault is the user's own overlay on it.
 
 Call `get_account` first. It says which systems the account owns and whether it has Pro, so you know which tools will answer. The tool descriptions say what each tool does. Do not keep a second copy of them here.
 
@@ -25,7 +25,7 @@ Which source answers:
 If the server is not connected, say so once, then continue vault-only. Say what is lost: without it you are answering Johnny.Decimal questions from memory, and that is where wrong answers come from. Connect with:
 
 ```
-claude mcp add --transport http jd https://johnnydecimal.com/mcp
+claude mcp add --transport http johnnydecimal https://johnnydecimal.com/mcp
 ```
 
 # Where the configuration file and the CLI are
